@@ -59,7 +59,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       place-items: center;
-      padding: clamp(12px, 3vw, 28px);
+      padding: 16px;
       background: radial-gradient(ellipse at 50% 28%, var(--glow), transparent 62%), var(--page);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
@@ -69,10 +69,10 @@
     button { cursor: pointer; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .profile {
-      width: min(100%, 760px);
+      width: min(100%, 460px);
       min-width: 0;
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 18px;
       background: var(--card);
       box-shadow: var(--shadow);
     }
@@ -80,31 +80,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 16px clamp(20px, 4vw, 34px);
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding: 14px 22px;
       border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .avatar {
       position: relative;
       display: grid;
       place-items: center;
-      flex: 0 0 56px;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: linear-gradient(135deg, var(--accent), var(--line));
     }
     .avatar span {
       display: grid;
       place-items: center;
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: var(--selected);
       color: var(--accent);
-      font-size: 1.125rem;
+      font-size: .9rem;
       font-weight: 750;
       letter-spacing: -.06em;
     }
@@ -113,91 +113,81 @@
       position: absolute;
       right: -2px;
       bottom: -2px;
-      width: 15px;
-      height: 15px;
-      border: 3px solid var(--card);
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--card);
       border-radius: 50%;
       background: var(--green);
     }
-    .brand-text { display: flex; flex-direction: column; min-width: 0; }
-    .brand-name { font-weight: 700; letter-spacing: -.035em; }
-    .brand-handle, .label, .status, .kicker {
+    .status, .kicker {
       font-family: var(--mono);
       font-size: .75rem;
       color: var(--muted);
     }
-    .brand-handle { overflow-wrap: anywhere; }
     .theme-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 13px;
+      gap: 6px;
+      padding: 7px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--card);
       color: var(--ink);
-      font-size: .875rem;
+      font-size: .8125rem;
       font-weight: 600;
     }
     .icon { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
     .theme-icon[hidden] { display: none; }
-    .content { padding: clamp(20px, 4vw, 32px); }
+    .content { padding: 22px; }
     h1, h2, p { margin: 0; }
     .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
+      display: inline-block;
+      padding: 4px 8px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--status-bg);
       color: var(--green);
       font-weight: 600;
-    }
-    .status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
+      white-space: nowrap;
     }
     h1 {
-      margin-top: 15px;
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-size: clamp(1.6rem, 5vw, 2rem);
       line-height: 1.08;
       font-weight: 700;
       letter-spacing: -.045em;
       overflow-wrap: anywhere;
     }
     .role {
-      margin-top: 8px;
+      margin-top: 5px;
       color: var(--accent);
-      font-size: 1.125rem;
+      font-size: .95rem;
       font-weight: 650;
       letter-spacing: -.025em;
     }
-    .bio { margin-top: 15px; max-width: 57ch; color: var(--muted); }
+    .bio { margin-top: 9px; color: var(--muted); font-size: .92rem; }
     .skills {
-      margin-top: 24px;
-      padding-top: 20px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
     }
-    h2 { font-size: 1.1rem; font-weight: 680; letter-spacing: -.025em; }
+    h2 { font-size: 1rem; font-weight: 680; letter-spacing: -.025em; }
     .pills {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 13px;
+      gap: 6px;
+      margin-top: 9px;
     }
     .pill {
       min-width: 0;
-      padding: 11px 9px;
+      padding: 8px 10px;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--card);
       color: var(--muted);
-      font-size: .875rem;
+      font-size: .8125rem;
       font-weight: 600;
       text-align: center;
       overflow-wrap: anywhere;
@@ -208,35 +198,35 @@
       color: var(--accent);
     }
     .note {
-      margin-top: 12px;
-      padding: 15px 17px;
+      margin-top: 9px;
+      padding: 11px 14px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: var(--surface);
     }
-    .kicker { display: block; margin-bottom: 5px; font-weight: 600; letter-spacing: .055em; }
-    .note p { font-size: .95rem; }
+    .kicker { display: block; margin-bottom: 3px; font-weight: 600; letter-spacing: .055em; }
+    .note p { font-size: .875rem; }
     .actions {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 18px;
+      gap: 7px;
+      margin-top: 15px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
     }
     .actions a, .copy {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 5px;
       min-width: 0;
-      min-height: 44px;
-      padding: 9px 12px;
+      min-height: 40px;
+      padding: 7px 8px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--card);
       color: var(--ink);
-      font-size: .9rem;
+      font-size: .8125rem;
       font-weight: 650;
       text-decoration: none;
     }
@@ -252,13 +242,21 @@
     button, a { transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
     .theme-toggle:hover, .pill:hover, .actions a:hover { border-color: var(--accent); color: var(--accent); }
     .copy:hover { filter: brightness(.94); }
-    @media (max-width: 540px) {
-      .profile { border-radius: 17px; }
-      .toolbar { padding: 16px 20px; }
-      .pills { grid-template-columns: 1fr; }
-      .pill { text-align: left; padding: 10px 13px; }
+    @media (max-width: 420px) {
+      .toolbar { padding: 12px 14px; gap: 6px; }
+      .brand { gap: 6px; }
+      .status { padding: 4px 6px; font-size: .6875rem; }
+      .theme-toggle { gap: 4px; padding: 6px 8px; font-size: .75rem; }
+      .theme-toggle .icon { width: 14px; height: 14px; flex-basis: 14px; }
+      .pills { display: flex; flex-wrap: wrap; }
+      .pill { white-space: nowrap; }
       .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .copy { grid-column: 1 / -1; }
+    }
+    @media (max-width: 350px) {
+      body { padding: 8px; }
+      .toolbar { padding: 10px; }
+      .status { font-size: .625rem; padding: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -270,10 +268,7 @@
     <header class="toolbar">
       <div class="brand">
         <div class="avatar" aria-hidden="true"><span>AS</span></div>
-        <div class="brand-text">
-          <span class="brand-name">adnan.dev</span>
-          <span class="brand-handle">@SOLOxLEVELING</span>
-        </div>
+        <span class="status">Available · Remote IST</span>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
         <svg class="icon theme-icon" id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -287,7 +282,6 @@
     </header>
     <div class="content">
       <section aria-labelledby="name">
-        <span class="status">Available · Remote IST</span>
         <h1 id="name">Adnan Shaikh</h1>
         <p class="role">Full-Stack Web Developer</p>
         <p class="bio">Building fast, reliable web apps with React, Next.js, TypeScript, and PostgreSQL.</p>
