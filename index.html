@@ -52,6 +52,7 @@
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       place-items: center;
       padding: clamp(16px, 4vw, 48px);
       background: var(--page);
@@ -73,6 +74,7 @@
     }
     .toolbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -139,6 +141,8 @@
     h2 { font-size: 1.125rem; font-weight: 650; letter-spacing: -.025em; }
     .pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
     .pill {
+      max-width: 100%;
+      overflow-wrap: anywhere;
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 8px 13px;
@@ -192,6 +196,7 @@
       color: var(--muted);
       font-size: .9rem;
       min-height: 1.4em;
+      overflow-wrap: anywhere;
     }
     button, a { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
     .theme-toggle:hover, .pill:hover { border-color: var(--accent); }
@@ -220,7 +225,7 @@
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/>
         </svg>
-        <span id="theme-label" aria-hidden="true">Light</span>
+        <span>Dark mode</span>
       </button>
     </header>
     <div class="content">
@@ -241,9 +246,9 @@
       <section class="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Technical skills</h2>
         <div class="pills" role="group" aria-label="Select a skill to see its capability">
-          <button class="pill" type="button" aria-pressed="true" data-note="Builds responsive React interfaces and renders fast pages with Next.js.">React &amp; Next.js</button>
-          <button class="pill" type="button" aria-pressed="false" data-note="Develops typed Node.js services with clear interfaces and reusable logic.">TypeScript &amp; Node.js</button>
-          <button class="pill" type="button" aria-pressed="false" data-note="Designs PostgreSQL schemas and connects them to applications through REST APIs.">PostgreSQL &amp; REST APIs</button>
+          <button class="pill" type="button" aria-pressed="true" aria-controls="skill-note" data-note="Builds responsive React interfaces and renders fast pages with Next.js.">React &amp; Next.js</button>
+          <button class="pill" type="button" aria-pressed="false" aria-controls="skill-note" data-note="Develops typed Node.js services with clear interfaces and reusable logic.">TypeScript &amp; Node.js</button>
+          <button class="pill" type="button" aria-pressed="false" aria-controls="skill-note" data-note="Designs PostgreSQL schemas and connects them to applications through REST APIs.">PostgreSQL &amp; REST APIs</button>
         </div>
         <p class="note" id="skill-note" aria-live="polite">Builds responsive React interfaces and renders fast pages with Next.js.</p>
       </section>
@@ -258,11 +263,9 @@
   <script>
     const root = document.documentElement;
     const toggle = document.getElementById('theme-toggle');
-    const themeLabel = document.getElementById('theme-label');
     function syncTheme() {
       const dark = root.dataset.theme === 'dark';
       toggle.setAttribute('aria-pressed', String(dark));
-      themeLabel.textContent = dark ? 'Dark' : 'Light';
     }
     syncTheme();
     toggle.addEventListener('click', () => {
