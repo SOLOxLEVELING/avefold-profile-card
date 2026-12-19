@@ -18,33 +18,38 @@
   <style>
     :root {
       color-scheme: light;
-      --page: #e8edf5;
+      --page: #f8fafc;
       --card: #ffffff;
-      --ink: #17243a;
-      --muted: #475970;
-      --line: #c6d1e0;
-      --accent: #244dc1;
-      --soft: #e9efff;
-      --art: #dce7ff;
-      --art-line: #3156b7;
-      --on-accent: #ffffff;
-      --focus: #1743c5;
-      --shadow: 0 20px 55px #24395b18;
+      --surface: #f4f6f9;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #2563eb;
+      --primary: #2563eb;
+      --on-primary: #ffffff;
+      --selected: #eff6ff;
+      --glow: #2563eb16;
+      --green: #15803d;
+      --status-bg: #f0fdf4;
+      --shadow: 0 24px 65px #18181b12, 0 3px 10px #18181b08;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     [data-theme="dark"] {
       color-scheme: dark;
-      --page: #111a29;
-      --card: #1b283c;
-      --ink: #f0f4ff;
-      --muted: #bccbe1;
-      --line: #425573;
-      --accent: #a9bfff;
-      --soft: #273c60;
-      --art: #253b61;
-      --art-line: #a9bfff;
-      --on-accent: #142448;
-      --focus: #adc4ff;
-      --shadow: 0 20px 55px #00000030;
+      --page: #09090b;
+      --card: #111114;
+      --surface: #19191e;
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, .1);
+      --accent: #60a5fa;
+      --primary: #60a5fa;
+      --on-primary: #09090b;
+      --selected: #17263d;
+      --glow: #2563eb24;
+      --green: #4ade80;
+      --status-bg: #12251b;
+      --shadow: 0 24px 65px #00000055, 0 3px 10px #00000033;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -54,160 +59,206 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       place-items: center;
-      padding: clamp(16px, 4vw, 48px);
-      background: var(--page);
+      padding: clamp(12px, 3vw, 28px);
+      background: radial-gradient(ellipse at 50% 28%, var(--glow), transparent 62%), var(--page);
       color: var(--ink);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
       line-height: 1.55;
     }
     button, a { font: inherit; }
     button { cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .profile {
-      width: min(100%, 820px);
+      width: min(100%, 760px);
       min-width: 0;
-      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
+      background: var(--card);
       box-shadow: var(--shadow);
-      overflow: hidden;
     }
     .toolbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 16px clamp(20px, 4vw, 38px);
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px clamp(20px, 4vw, 34px);
       border-bottom: 1px solid var(--line);
     }
-    .wordmark { font-weight: 700; letter-spacing: -.035em; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--line));
+    }
+    .avatar span {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: var(--selected);
+      color: var(--accent);
+      font-size: 1.125rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+    }
+    .avatar::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 15px;
+      height: 15px;
+      border: 3px solid var(--card);
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name { font-weight: 700; letter-spacing: -.035em; }
+    .brand-handle, .label, .status, .kicker {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    .brand-handle { overflow-wrap: anywhere; }
     .theme-toggle {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      padding: 9px 13px;
       border: 1px solid var(--line);
+      border-radius: 999px;
       background: var(--card);
       color: var(--ink);
-      border-radius: 999px;
-      padding: 7px 13px;
       font-size: .875rem;
       font-weight: 600;
     }
-    .theme-toggle svg { width: 18px; height: 18px; }
-    .moon, [data-theme="dark"] .sun { display: none; }
-    [data-theme="dark"] .moon { display: block; }
-    .content { padding: clamp(22px, 5vw, 42px); }
-    .identity {
-      display: grid;
-      grid-template-columns: 116px minmax(0, 1fr);
-      gap: 26px;
-      align-items: center;
-      padding-bottom: 28px;
-    }
-    .monogram {
-      width: 116px;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--art);
-      color: var(--art-line);
-    }
-    .monogram svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .monogram span {
-      position: relative;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.8rem;
-      letter-spacing: -.09em;
-      line-height: 1;
-    }
+    .icon { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+    .theme-icon[hidden] { display: none; }
+    .content { padding: clamp(20px, 4vw, 32px); }
     h1, h2, p { margin: 0; }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(2.15rem, 5.5vw, 3.65rem);
-      letter-spacing: -.055em;
-      line-height: 1.08;
-    }
-    .role { margin-top: 7px; color: var(--accent); font-weight: 650; }
-    .bio { margin-top: 15px; color: var(--muted); max-width: 58ch; }
-    .skills {
-      border-top: 1px solid var(--line);
-      padding-top: 23px;
-    }
-    h2 { font-size: 1.125rem; font-weight: 650; letter-spacing: -.025em; }
-    .pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
-    .pill {
-      max-width: 100%;
-      overflow-wrap: anywhere;
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 8px 13px;
-      background: var(--card);
-      color: var(--ink);
-      font-size: .9rem;
+      background: var(--status-bg);
+      color: var(--green);
       font-weight: 600;
-      text-align: left;
+    }
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    h1 {
+      margin-top: 15px;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+    }
+    .role {
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 1.125rem;
+      font-weight: 650;
+      letter-spacing: -.025em;
+    }
+    .bio { margin-top: 15px; max-width: 57ch; color: var(--muted); }
+    .skills {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    h2 { font-size: 1.1rem; font-weight: 680; letter-spacing: -.025em; }
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .pill {
+      min-width: 0;
+      padding: 11px 9px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 600;
+      text-align: center;
+      overflow-wrap: anywhere;
     }
     .pill[aria-pressed="true"] {
       border-color: var(--accent);
-      background: var(--soft);
+      background: var(--selected);
       color: var(--accent);
     }
     .note {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-left: 3px solid var(--accent);
-      background: var(--soft);
-      color: var(--ink);
-      border-radius: 0 8px 8px 0;
-      font-size: .95rem;
+      margin-top: 12px;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
     }
+    .kicker { display: block; margin-bottom: 5px; font-weight: 600; letter-spacing: .055em; }
+    .note p { font-size: .95rem; }
     .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 27px;
-      padding-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
     }
     .actions a, .copy {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
-      border-radius: 8px;
-      padding: 8px 15px;
-      font-size: .95rem;
-      font-weight: 600;
-    }
-    .actions a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .copy { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); }
-    .toast {
-      margin-top: 12px;
-      color: var(--muted);
+      gap: 8px;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
       font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .copy { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+    .toast {
       min-height: 1.4em;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .875rem;
       overflow-wrap: anywhere;
     }
-    button, a { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
-    .theme-toggle:hover, .pill:hover { border-color: var(--accent); }
-    .copy:hover { filter: brightness(.93); }
-    @media (max-width: 767px) {
-      .profile { border-radius: 16px; }
-      .identity { grid-template-columns: 1fr; gap: 18px; }
-      .monogram { width: 80px; }
-      .monogram span { font-size: 2.1rem; }
-      .toolbar { padding: 14px 20px; }
-      .content { padding: 22px 20px; }
+    .toast:empty { min-height: 0; margin-top: 0; }
+    button, a { transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+    .theme-toggle:hover, .pill:hover, .actions a:hover { border-color: var(--accent); color: var(--accent); }
+    .copy:hover { filter: brightness(.94); }
+    @media (max-width: 540px) {
+      .profile { border-radius: 17px; }
+      .toolbar { padding: 16px 20px; }
+      .pills { grid-template-columns: 1fr; }
+      .pill { text-align: left; padding: 10px 13px; }
+      .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .copy { grid-column: 1 / -1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -217,31 +268,29 @@
 <body>
   <main class="profile" aria-labelledby="name">
     <header class="toolbar">
-      <span class="wordmark">Developer profile</span>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>
-        </svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true"><span>AS</span></div>
+        <div class="brand-text">
+          <span class="brand-name">adnan.dev</span>
+          <span class="brand-handle">@SOLOxLEVELING</span>
+        </div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon theme-icon" id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/>
         </svg>
-        <span>Dark mode</span>
+        <svg class="icon theme-icon" id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>
+        </svg>
+        <span id="theme-label">Dark mode</span>
       </button>
     </header>
     <div class="content">
-      <section class="identity" aria-labelledby="name">
-        <div class="monogram" aria-hidden="true">
-          <svg viewBox="0 0 116 116" fill="none" stroke="currentColor" stroke-width="1" opacity=".35">
-            <path d="M-12 34 34-12M-12 48 48-12M-12 62 62-12M-12 76 76-12M40 128 128 40M54 128 128 54M68 128 128 68M82 128 128 82"/>
-            <rect x="9" y="9" width="98" height="98" rx="9"/>
-          </svg>
-          <span>AS</span>
-        </div>
-        <div>
-          <h1 id="name">Adnan Shaikh</h1>
-          <p class="role">Full-Stack Web Developer</p>
-          <p class="bio">Building fast, reliable web apps with React, Next.js, TypeScript, and PostgreSQL.</p>
-        </div>
+      <section aria-labelledby="name">
+        <span class="status">Available · Remote IST</span>
+        <h1 id="name">Adnan Shaikh</h1>
+        <p class="role">Full-Stack Web Developer</p>
+        <p class="bio">Building fast, reliable web apps with React, Next.js, TypeScript, and PostgreSQL.</p>
       </section>
       <section class="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Technical skills</h2>
@@ -250,12 +299,30 @@
           <button class="pill" type="button" aria-pressed="false" aria-controls="skill-note" data-note="Develops typed Node.js services with clear interfaces and reusable logic.">TypeScript &amp; Node.js</button>
           <button class="pill" type="button" aria-pressed="false" aria-controls="skill-note" data-note="Designs PostgreSQL schemas and connects them to applications through REST APIs.">PostgreSQL &amp; REST APIs</button>
         </div>
-        <p class="note" id="skill-note" aria-live="polite">Builds responsive React interfaces and renders fast pages with Next.js.</p>
+        <div class="note">
+          <span class="kicker">CORE CAPABILITY</span>
+          <p id="skill-note" aria-live="polite">Builds responsive React interfaces and renders fast pages with Next.js.</p>
+        </div>
       </section>
       <nav class="actions" aria-label="Profile links and contact">
-        <a href="https://github.com/SOLOxLEVELING" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.addyapps.tech/" target="_blank" rel="noopener noreferrer">Portfolio</a>
-        <button class="copy" type="button" id="copy-email">Copy Email</button>
+        <a href="https://github.com/SOLOxLEVELING" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.8-1.6 6.8-7.3A5.7 5.7 0 0 0 19.3 4a5.3 5.3 0 0 0-.1-4S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8 0 3.8 0a5.3 5.3 0 0 0-.1 4A5.7 5.7 0 0 0 2.2 8c0 5.7 3.5 6.9 6.8 7.3A3.5 3.5 0 0 0 8 18v4" transform="translate(1 1) scale(.92)"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.addyapps.tech/" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-14-2h.01M10 7h.01"/>
+          </svg>
+          Portfolio
+        </a>
+        <button class="copy" type="button" id="copy-email">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>
+          </svg>
+          Copy Email
+        </button>
       </nav>
       <p class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
@@ -263,9 +330,15 @@
   <script>
     const root = document.documentElement;
     const toggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
     function syncTheme() {
       const dark = root.dataset.theme === 'dark';
       toggle.setAttribute('aria-pressed', String(dark));
+      themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+      sunIcon.toggleAttribute('hidden', !dark);
+      moonIcon.toggleAttribute('hidden', dark);
     }
     syncTheme();
     toggle.addEventListener('click', () => {
